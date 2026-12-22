@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-! Ramsey for sublists, two colours, then finitely many tests at once. -/
 namespace SmallCommittees
 

@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Majority margins with a fixed number of voters"
+  description: >-
+    Each of m voters ranks a finite set of options strictly. The margin of x over y is the number of
+    voters who rank x before y minus the number who rank y before x, and the voters induce the
+    tournament in which x beats y when this margin is positive. We prove that for every odd d and
+    every K there is a finite tournament induced by d voters such that every profile of K voters
+    inducing it has a pair decided by a margin of at least d. It follows that, for odd m ≤ M and odd
+    t ≤ m, every tournament induced by m voters with margins at most t is also induced by M voters
+    with margins at most s if and only if t ≤ s. This proves Conjecture 8.1 of Chindelevitch and
+    Harutyunyan (arXiv:2607.26690v2) on the strictness of the margin hierarchy. It refutes, for every
+    odd k ≥ 3, their Conjecture 3 of arXiv:2609.13924v2, according to which every k-inducible
+    tournament is (k+2)-inducible with all margins equal to 1; in fact no fixed number of voters
+    suffices. It also gives a positive answer to Open problem 2 of the second paper, on five voters.
+    The proof adapts a grid argument based on Ramsey's theorem, Lemma 8 of Brandt and Frank
+    (arXiv:2611.27965v1). That lemma already implies, without stating it, the case t = m - 2 of
+    Conjecture 8.1 and the answer to Open problem 2. The development uses Lean core only, without
+    Mathlib, and includes the version of Ramsey's theorem that it needs.
+  authors:
+    - name: "Christian Rolando"
+      orcid: "0009-0008-6423-5366"
+      github: "LegatronX"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Christian Rolando"
+      orcid: "0009-0008-6423-5366"
+      github: "LegatronX"
+
+classification:
+  arxiv: ["math.CO", "econ.TH"]
+  msc2020: ["91B12", "05C20", "05D10"]
+
+sources:
+  - title: "Majority margins with a fixed number of voters"
+    authors: ["Christian Rolando"]
+    id: "https://doi.org/10.5281/zenodo.25509048"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25509048"
+    relationship: "formalizes"
+    note: >-
+      Companion preprint, version 1.0.0, not peer reviewed. The six compared theorems formalize
+      its Theorem 1 and Corollaries 2 and 3.
+    license: "CC-BY-4.0"
+    author_endorsement: "endorsed"
+  - title: "Recognizing k-inducible digraphs is NP-complete"
+    authors: ["Felix Brandt", "Fabian Frank"]
+    id: "arXiv:2611.27965v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.27965v1"
+    relationship: "adapts"
+    note: >-
+      The proof adapts the grid argument of Lemma 8. That lemma already implies, without stating it,
+      the case t = m - 2 of Conjecture 8.1 and the answer to Open problem 2.
+    author_endorsement: "not-contacted"
+  - title: "Tournaments determined by three and five voters"
+    authors: ["Leonid Chindelevitch", "Ararat Harutyunyan"]
+    id: "arXiv:2607.26690v2"
+    type: "paper"
+    location: "https://arxiv.org/abs/2607.26690v2"
+    relationship: "background"
+    note: "States Conjecture 8.1, proved here (`conjecture81_true`)."
+    author_endorsement: "not-contacted"
+  - title: "Tournaments not inducible by five voters"
+    authors: ["Leonid Chindelevitch", "Ararat Harutyunyan"]
+    id: "arXiv:2609.13924v2"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.13924v2"
+    relationship: "background"
+    note: >-
+      States Conjecture 3, refuted here for every odd k ≥ 3 (`conjecture3_false`), and Open
+      problem 2, answered here (`open_problem2`).
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete for the six compared theorems. The Solution contains no sorry and uses only the axioms
+    propext, Classical.choice and Quot.sound. The sorries in Challenge.lean are the deliberate
+    holes of the statement file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Within a project initiated and directed by the author, Claude proposed the subject, found the
+        proof, wrote the Lean code and drafted the companion preprint.
+    - method: "other"
+      models: ["GPT-6.2 Sol (OpenAI)", "Gemini 4 Neon (Google)"]
+      tool_setup: >-
+        Critical reading of the informal proof and of drafts of the preprint. Neither model wrote
+        Lean code.
+  notes: >-
+    The author initiated the project, decided to pursue these questions, directed the work, and has
+    read the proof. The correctness of the formal proofs rests on the Lean kernel.
+
+fidelity:
+  divergences: >-
+    Options form a type with a list containing all its elements, and a profile is a list of strict
+    linear orders, so several voters may have the same ranking. The integer d is written 2u+1 and K
+    is any natural number, whereas the preprint takes d ≥ 3 and K odd. For even or small K there
+    may be no K-voter profile inducing the tournament, and the conclusion of `exists_forced` may then hold
+    vacuously. `inclusion_iff` does not assume that s is odd or at most M. Conjecture 8.1 is stated as
+    the existence of a tournament in the difference of two consecutive classes, since the inclusion
+    is immediate from the definition.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "GPT-6.2 Sol (OpenAI)"
+    - "Gemini 4 Neon (Google)"
+  notes: >-
+    Both models examined the informal proof and reported no error in it. This is not peer review, and
+    no independent human expert has reviewed the work.
+
+alignment:
+  namespace: "SmallCommittees"
+  statements:
+    - source: "Preprint, Theorem 1"
+      lean: "SmallCommittees.exists_forced"
+      module: "Challenge"
+      status: "proved"
+    - source: "Preprint, Corollary 2"
+      lean: "SmallCommittees.inclusion_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "arXiv:2607.26690v2, Conjecture 8.1"
+      lean: "SmallCommittees.conjecture81_true"
+      module: "Challenge"
+      status: "proved"
+    - source: "arXiv:2609.13924v2, Conjecture 3 (negation, for every odd k ≥ 3)"
+      lean: "SmallCommittees.conjecture3_false"
+      module: "Challenge"
+      status: "proved"
+    - source: "Strengthening of the previous statement: no fixed number of voters suffices"
+      lean: "SmallCommittees.no_fixed_number_suffices"
+      module: "Challenge"
+      status: "proved"
+    - source: "arXiv:2609.13924v2, Open problem 2"
+      lean: "SmallCommittees.open_problem2"
+      module: "Challenge"
+      status: "proved"

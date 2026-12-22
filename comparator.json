@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SmallCommittees.exists_forced",
+    "SmallCommittees.no_fixed_number_suffices",
+    "SmallCommittees.conjecture3_false",
+    "SmallCommittees.conjecture81_true",
+    "SmallCommittees.open_problem2",
+    "SmallCommittees.inclusion_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
