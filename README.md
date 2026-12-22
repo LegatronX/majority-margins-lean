@@ -18,8 +18,11 @@ The only axioms used are `propext`, `Classical.choice` and `Quot.sound`; the bui
 
 The proof and the Lean code were produced by Claude (Opus 5.6, Anthropic) in a project directed by the author.
 
-## Build
+## Build and check
+
+The Lean version is pinned in `lean-toolchain`.
 
 ```sh
-lake build
+lake build                              # compiles the proofs and prints the axioms used
+lake env leanchecker MajorityMargins    # replays the compiled file in the Lean kernel
 ```
