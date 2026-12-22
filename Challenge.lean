@@ -6,7 +6,7 @@ module
 # Majority margins with a fixed number of voters
 
 Author: Christian Rolando (Independent researcher, ORCID: 0009-0008-6423-5366)
-Paper: https://doi.org/10.5281/zenodo.25509048 (version 1.0.0)
+Paper: https://doi.org/10.5281/zenodo.25525906 (version 2.0.0)
 
 Each voter ranks a finite set of options strictly. The *margin* of `x` over `y` is the number of
 voters who rank `x` before `y` minus the number who rank `y` before `x`. A profile *induces* the
@@ -26,7 +26,7 @@ tournament in which `x` beats `y` when this margin is positive.
 The proof adapts Lemma 8 of Brandt and Frank, arXiv:2611.27965v1. That lemma already implies,
 without stating it, the answer to Open problem 2 and the case `t = m - 2` of Conjecture 8.1.
 
-This file contains only definitions and statements; the proofs are in `MajorityMargins.lean`.
+This file contains only definitions and statements; the proofs are in `Solution.lean`.
 -/
 
 namespace SmallCommittees

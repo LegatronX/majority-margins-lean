@@ -37,12 +37,12 @@ classification:
 sources:
   - title: "Majority margins with a fixed number of voters"
     authors: ["Christian Rolando"]
-    id: "https://doi.org/10.5281/zenodo.25509048"
+    id: "https://doi.org/10.5281/zenodo.25525906"
     type: "paper"
-    location: "https://doi.org/10.5281/zenodo.25509048"
+    location: "https://doi.org/10.5281/zenodo.25525906"
     relationship: "formalizes"
     note: >-
-      Companion preprint, version 1.0.0, not peer reviewed. The six compared theorems formalize
+      Companion preprint, version 2.0.0, not peer reviewed. The six compared theorems formalize
       its Theorem 1 and Corollaries 2 and 3.
     license: "CC-BY-4.0"
     author_endorsement: "endorsed"

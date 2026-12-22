@@ -18,4 +18,4 @@ jobs:
       - name: Build
         run: lake build
       - name: Replay the compiled file in the Lean kernel
-        run: lake env leanchecker Solution MajorityMargins
+        run: lake env leanchecker Solution

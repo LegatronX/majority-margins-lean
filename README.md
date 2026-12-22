@@ -5,8 +5,8 @@ Author: **Christian Rolando** (Independent researcher, ORCID: [`0009-0008-6423-5
 Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry` in the proofs) accompanying the paper of the same title: [10.5281/zenodo.25509047](https://doi.org/10.5281/zenodo.25509047).
 
 - `Challenge.lean` contains only the definitions and the statements (its proofs are deliberately left as `sorry`). It is the file to read to know what is claimed.
-- `MajorityMargins.lean` contains the complete proofs, including the version of Ramsey's theorem that is used.
-- `Solution.lean` re-exports the proofs, so that [Comparator](https://github.com/leanprover/comparator) can check that they prove exactly the statements of `Challenge.lean`.
+- `Solution.lean` contains the complete proofs, including the version of Ramsey's theorem that is used. An outline of the proof is given at the top of the file.
+- `comparator.json` lets [Comparator](https://github.com/leanprover/comparator) check that these proofs establish exactly the statements of `Challenge.lean`.
 
 | Statement | Lean theorem (namespace `SmallCommittees`) |
 | --- | --- |
@@ -27,6 +27,6 @@ The proof and the Lean code were produced by Claude (Opus 5.6, Anthropic) in a p
 The Lean version is pinned in `lean-toolchain`.
 
 ```sh
-lake build                              # compiles statements and proofs, prints the axioms used
-lake env leanchecker Solution MajorityMargins   # replays the compiled files in the Lean kernel
+lake build                      # compiles statements and proofs, prints the axioms used
+lake env leanchecker Solution   # replays the compiled files in the Lean kernel
 ```
