@@ -1,0 +1,6 @@
+name = "MajorityMargins"
+version = "0.1.0"
+defaultTargets = ["MajorityMargins"]
+
+[[lean_lib]]
+name = "MajorityMargins"

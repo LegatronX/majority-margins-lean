@@ -1,0 +1,25 @@
+# Majority margins with a fixed number of voters
+
+Author: **Christian Rolando** (Independent researcher, ORCID: [`0009-0008-6423-5366`](https://orcid.org/0009-0008-6423-5366))
+
+Lean 4 proofs (`leanprover/lean4:v4.33.1`, no Mathlib, no `sorry`) accompanying the paper of the same title. Everything is in `MajorityMargins.lean`, including the version of Ramsey's theorem that is used.
+
+| Statement | Lean theorem (namespace `SmallCommittees`) |
+| --- | --- |
+| For odd `d` and every `K`, some finite tournament induced by `d` voters forces a margin of at least `d` in every `K`-voter profile inducing it | `exists_forced` |
+| For odd `m ≤ M`: (`m` voters, margins ≤ `t`) is contained in (`M` voters, margins ≤ `s`) if and only if `t ≤ s` | `inclusion_iff` |
+| Conjecture 8.1 of [arXiv:2607.26690](https://arxiv.org/abs/2607.26690) holds | `conjecture81_true` |
+| Conjecture 3 of [arXiv:2609.13924](https://arxiv.org/abs/2609.13924) fails for every odd `k ≥ 3` | `conjecture3_false`, `no_fixed_number_suffices` |
+| Open problem 2 of [arXiv:2609.13924](https://arxiv.org/abs/2609.13924): yes | `open_problem2` |
+
+The proof adapts Lemma 8 of Brandt and Frank, [arXiv:2611.27965](https://arxiv.org/abs/2611.27965). That lemma already implies the answer to Open problem 2 and the case `t = m - 2` of Conjecture 8.1.
+
+The only axioms used are `propext`, `Classical.choice` and `Quot.sound`; the build prints them.
+
+The proof and the Lean code were produced by Claude (Opus 5.6, Anthropic) in a project directed by the author.
+
+## Build
+
+```sh
+lake build
+```
