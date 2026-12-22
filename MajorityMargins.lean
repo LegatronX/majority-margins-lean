@@ -783,6 +783,7 @@ theorem inclusion_iff (m M t s : Nat) (hm : m % 2 = 1) (hM : M % 2 = 1) (ht : t 
 
 end SmallCommittees
 
+#print axioms SmallCommittees.exists_forced
 #print axioms SmallCommittees.no_fixed_number_suffices
 #print axioms SmallCommittees.conjecture3_false
 #print axioms SmallCommittees.conjecture81_true

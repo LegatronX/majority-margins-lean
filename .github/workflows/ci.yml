@@ -17,3 +17,5 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build
         run: lake build
+      - name: Replay the compiled file in the Lean kernel
+        run: lake env leanchecker MajorityMargins
