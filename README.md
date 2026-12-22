@@ -2,7 +2,7 @@
 
 Author: **Christian Rolando** (Independent researcher, ORCID: [`0009-0008-6423-5366`](https://orcid.org/0009-0008-6423-5366))
 
-Lean 4 proofs (`leanprover/lean4:v4.33.1`, no Mathlib, no `sorry`) accompanying the paper of the same title. Everything is in `MajorityMargins.lean`, including the version of Ramsey's theorem that is used.
+Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry`) accompanying the paper of the same title. Everything is in `MajorityMargins.lean`, including the version of Ramsey's theorem that is used.
 
 | Statement | Lean theorem (namespace `SmallCommittees`) |
 | --- | --- |

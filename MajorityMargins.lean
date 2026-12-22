@@ -168,7 +168,7 @@ theorem regular {d L : Nat} (hL : 0 < L) (r : Ranking (Fin d → Fin L)) (H : Li
     · have hF : (⟨l.1/2, hdiv l⟩ : Fin d) = ⟨k.1/2, hdiv k⟩ := Fin.ext hq.symm
       have hk0 : k.1 % 2 = 0 := by omega
       have hl0 : ¬ l.1 % 2 = 0 := by omega
-      simp only [g, hF, hk0, hl0, if_true, if_false]; omega
+      simp only [g, hF, hk0, hl0, ite_true, ite_false]; omega
     · simp only [g]; split <;> split <;> omega
   let is : List (Fin H.length) := List.ofFn fun k => ⟨g k, hg k⟩
   have hs : (is.map (H[·])).Sublist H := by
@@ -204,9 +204,9 @@ theorem regular {d L : Nat} (hL : 0 < L) (r : Ranking (Fin d → Fin L)) (H : Li
     apply Fin.ext
     simp only [pt, signs]
     by_cases h : a i < b i
-    · simp only [h, decide_true, if_true, Nat.add_zero, val _ (hi2 i).1, e0]
+    · simp only [h, decide_true, ite_true, Nat.add_zero, val _ (hi2 i).1, e0]
       rw [Nat.min_eq_left (by omega)]
-    · simp only [h, decide_false, Bool.false_eq_true, if_false, val _ (hi2 i).2, e1]
+    · simp only [h, decide_false, Bool.false_eq_true, ite_false, val _ (hi2 i).2, e1]
       rw [Nat.max_eq_left (by omega)]
   · funext i
     have hne := hab i
@@ -214,9 +214,9 @@ theorem regular {d L : Nat} (hL : 0 < L) (r : Ranking (Fin d → Fin L)) (H : Li
     apply Fin.ext
     simp only [pt, signs]
     by_cases h : a i < b i
-    · simp only [h, decide_true, if_true, val _ (hi2 i).2, e1]
+    · simp only [h, decide_true, ite_true, val _ (hi2 i).2, e1]
       rw [Nat.max_eq_right (by omega)]
-    · simp only [h, decide_false, Bool.false_eq_true, if_false, Nat.add_zero, val _ (hi2 i).1, e0]
+    · simp only [h, decide_false, Bool.false_eq_true, ite_false, Nat.add_zero, val _ (hi2 i).1, e0]
       rw [Nat.min_eq_right (by omega)]
 
 /-! The dictator lemma. -/
@@ -314,7 +314,7 @@ theorem sumF_init : ∀ (d n : Nat), n ≤ d →
   | 0, n, h => by simp [sumF]; omega
   | d+1, 0, _ => by
     have := sumF_init d 0 (by omega)
-    simp only [sumF, sg, Nat.not_lt_zero, decide_false, Bool.false_eq_true, if_false] at this ⊢
+    simp only [sumF, sg, Nat.not_lt_zero, decide_false, Bool.false_eq_true, ite_false] at this ⊢
     omega
   | d+1, n+1, h => by
     have := sumF_init d n (by omega)
@@ -369,7 +369,7 @@ theorem linear_margin {d : Nat} {V : Type} (X Y : (Fin d → Bool) → V) :
     have h2 := sumF_change (fun i => (h i + if i = c then sg b else 0) * sg (e i))
       (fun i => h i * sg (e i)) c (fun i hi => by simp [hi])
     rw [h1, hh, hc]
-    simp only [if_true] at h2
+    simp only [ite_true] at h2
     have h3 : (h c + sg b) * sg (e c) - h c * sg (e c) = sg (if e c then b else !b) := by
       rw [Int.add_mul]
       cases e c <;> cases b <;> simp [sg] <;> omega
