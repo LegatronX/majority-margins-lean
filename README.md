@@ -28,5 +28,5 @@ The Lean version is pinned in `lean-toolchain`.
 
 ```sh
 lake build                              # compiles statements and proofs, prints the axioms used
-lake env leanchecker Solution MajorityMargins    # replays the compiled file in the Lean kernel
+lake env leanchecker Solution MajorityMargins   # replays the compiled files in the Lean kernel
 ```

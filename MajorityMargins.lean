@@ -695,7 +695,9 @@ theorem exists_forced (u K : Nat) : ∃ V : Type, FiniteOptions V ∧ ∃ T : V 
     simp [c, coordRanking, this]
   · rw [← hT x y hxy]; simp [majority]
 
-/-- More than the negation of Conjecture 3: no fixed number `K` of voters is enough. -/
+/-- More than the negation of Conjecture 3: for each odd `k ≥ 3` and each `K`, some finite tournament
+produced by `k` voters is not produced by any `K` voters with all margins equal to one. The
+tournament may depend on `k` and `K`. The content is for odd `K`; for even `K` all margins are even. -/
 theorem no_fixed_number_suffices (k K : Nat) (hk : k % 2 = 1) (h3 : 3 ≤ k) :
     ∃ V : Type, FiniteOptions V ∧ ∃ T : V → V → Bool, IsTournament T ∧
       Inducible k T ∧ ¬ InducibleWithMargin K 1 T := by
@@ -748,8 +750,8 @@ theorem open_problem2 : ∃ V : Type, FiniteOptions V ∧ ∃ T : V → V → Bo
     have := (margin_bounds x y q).1
     exact ⟨x, y, hxy, by omega⟩
 
-/-- Comparison of all the classes "`m` voters, margins at most `t`" with "`M` voters, margins at
-most `s`" when `m ≤ M`: the first is contained in the second exactly when `t ≤ s`. -/
+/-- For odd `m ≤ M`, odd `t ≤ m` and any natural number `s`: the class "`m` voters, margins at most
+`t`" is contained in the class "`M` voters, margins at most `s`" exactly when `t ≤ s`. -/
 theorem inclusion_iff (m M t s : Nat) (hm : m % 2 = 1) (hM : M % 2 = 1) (ht : t % 2 = 1)
     (htm : t ≤ m) (hmM : m ≤ M) :
     (∀ V : Type, FiniteOptions V → ∀ T : V → V → Bool, IsTournament T →

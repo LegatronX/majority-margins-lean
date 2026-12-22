@@ -6,20 +6,21 @@ module
 # Majority margins with a fixed number of voters
 
 Author: Christian Rolando (Independent researcher, ORCID: 0009-0008-6423-5366)
-Paper: https://doi.org/10.5281/zenodo.25509047
+Paper: https://doi.org/10.5281/zenodo.25509048 (version 1.0.0)
 
 Each voter ranks a finite set of options strictly. The *margin* of `x` over `y` is the number of
 voters who rank `x` before `y` minus the number who rank `y` before `x`. A profile *induces* the
 tournament in which `x` beats `y` when this margin is positive.
 
-* `exists_forced`: for odd `d` and every `K`, some finite tournament induced by `d` voters forces
-  a margin of at least `d` in every profile of `K` voters inducing it. (If `K` is even or too small
-  there may be no such profile, and the last clause then holds vacuously; the paper takes `K` odd.)
-* `inclusion_iff`: for odd `m ≤ M` and odd `t ≤ m`, every tournament induced by `m` voters with
+* `exists_forced`: for every odd `d ≥ 1` and every `K`, some finite tournament induced by `d` voters
+  forces a margin of at least `d` in every profile of `K` voters inducing it. (If `K < d` this says
+  that no `K` voters induce it. The paper takes `d ≥ 3` and `K` odd.)
+* `inclusion_iff`: for odd `m ≤ M`, odd `t ≤ m` and any `s`, every tournament induced by `m` voters with
   margins at most `t` is induced by `M` voters with margins at most `s`, if and only if `t ≤ s`.
 * `conjecture81_true`: Conjecture 8.1 of Chindelevitch and Harutyunyan, arXiv:2607.26690v2.
 * `conjecture3_false`: Conjecture 3 of Chindelevitch and Harutyunyan, arXiv:2609.13924v2, fails
-  for every odd `k ≥ 3`; `no_fixed_number_suffices` is stronger.
+  for every odd `k ≥ 3`. By `no_fixed_number_suffices`, replacing `k + 2` by any other fixed
+  number of voters does not help.
 * `open_problem2`: a positive answer to Open problem 2 of arXiv:2609.13924v2.
 
 The proof adapts Lemma 8 of Brandt and Frank, arXiv:2611.27965v1. That lemma already implies,
@@ -80,7 +81,9 @@ theorem exists_forced (u K : Nat) : ∃ V : Type, FiniteOptions V ∧ ∃ T : V 
       ∃ x y, x ≠ y ∧ ((2*u+1 : Nat) : Int) ≤ margin p x y := by
   sorry
 
-/-- More than the negation of Conjecture 3: no fixed number `K` of voters is enough. -/
+/-- More than the negation of Conjecture 3: for each odd `k ≥ 3` and each `K`, some finite tournament
+produced by `k` voters is not produced by any `K` voters with all margins equal to one. The
+tournament may depend on `k` and `K`. The content is for odd `K`; for even `K` all margins are even. -/
 theorem no_fixed_number_suffices (k K : Nat) (hk : k % 2 = 1) (h3 : 3 ≤ k) :
     ∃ V : Type, FiniteOptions V ∧ ∃ T : V → V → Bool, IsTournament T ∧
       Inducible k T ∧ ¬ InducibleWithMargin K 1 T := by
@@ -101,8 +104,8 @@ theorem open_problem2 : ∃ V : Type, FiniteOptions V ∧ ∃ T : V → V → Bo
     ∀ p : List (Ranking V), p.length = 5 → Induces p T → ∃ x y, x ≠ y ∧ margin p x y = 5 := by
   sorry
 
-/-- Comparison of all the classes "`m` voters, margins at most `t`" with "`M` voters, margins at
-most `s`" when `m ≤ M`: the first is contained in the second exactly when `t ≤ s`. -/
+/-- For odd `m ≤ M`, odd `t ≤ m` and any natural number `s`: the class "`m` voters, margins at most
+`t`" is contained in the class "`M` voters, margins at most `s`" exactly when `t ≤ s`. -/
 theorem inclusion_iff (m M t s : Nat) (hm : m % 2 = 1) (hM : M % 2 = 1) (ht : t % 2 = 1)
     (htm : t ≤ m) (hmM : m ≤ M) :
     (∀ V : Type, FiniteOptions V → ∀ T : V → V → Bool, IsTournament T →

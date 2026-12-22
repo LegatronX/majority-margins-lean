@@ -6,15 +6,16 @@ project:
   description: >-
     Each of m voters ranks a finite set of options strictly. The margin of x over y is the number of
     voters who rank x before y minus the number who rank y before x, and the voters induce the
-    tournament in which x beats y when this margin is positive. We prove that for every odd d and
+    tournament in which x beats y when this margin is positive. We prove that for every odd d ≥ 1 and
     every K there is a finite tournament induced by d voters such that every profile of K voters
     inducing it has a pair decided by a margin of at least d. It follows that, for odd m ≤ M and odd
     t ≤ m, every tournament induced by m voters with margins at most t is also induced by M voters
     with margins at most s if and only if t ≤ s. This proves Conjecture 8.1 of Chindelevitch and
     Harutyunyan (arXiv:2607.26690v2) on the strictness of the margin hierarchy. It refutes, for every
     odd k ≥ 3, their Conjecture 3 of arXiv:2609.13924v2, according to which every k-inducible
-    tournament is (k+2)-inducible with all margins equal to 1; in fact no fixed number of voters
-    suffices. It also gives a positive answer to Open problem 2 of the second paper, on five voters.
+    tournament is (k+2)-inducible with all margins equal to 1. More precisely, for each odd k ≥ 3 and
+    each K, some finite k-inducible tournament is not induced by any K voters with all margins equal
+    to 1. It also gives a positive answer to Open problem 2 of the second paper, on five voters.
     The proof adapts a grid argument based on Ramsey's theorem, Lemma 8 of Brandt and Frank
     (arXiv:2611.27965v1). That lemma already implies, without stating it, the case t = m - 2 of
     Conjecture 8.1 and the answer to Open problem 2. The development uses Lean core only, without
@@ -81,7 +82,7 @@ status:
     holes of the statement file.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -104,9 +105,10 @@ fidelity:
   divergences: >-
     Options form a type with a list containing all its elements, and a profile is a list of strict
     linear orders, so several voters may have the same ranking. The integer d is written 2u+1 and K
-    is any natural number, whereas the preprint takes d ≥ 3 and K odd. For even or small K there
-    may be no K-voter profile inducing the tournament, and the conclusion of `exists_forced` may then hold
-    vacuously. `inclusion_iff` does not assume that s is odd or at most M. Conjecture 8.1 is stated as
+    is any natural number, whereas the preprint takes d ≥ 3 and K odd. When K < d, the
+    conclusion of `exists_forced` means that the tournament is not K-inducible. `no_fixed_number_suffices`
+    also allows every natural number K; for even K all margins are even, so its content is for odd K.
+    In `inclusion_iff`, s is any natural number. Conjecture 8.1 is stated as
     the existence of a tournament in the difference of two consecutive classes, since the inclusion
     is immediate from the definition.
 
@@ -138,7 +140,7 @@ alignment:
       lean: "SmallCommittees.conjecture3_false"
       module: "Challenge"
       status: "proved"
-    - source: "Strengthening of the previous statement: no fixed number of voters suffices"
+    - source: "Strengthening of the previous statement, with k + 2 replaced by any K"
       lean: "SmallCommittees.no_fixed_number_suffices"
       module: "Challenge"
       status: "proved"
