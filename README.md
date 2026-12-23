@@ -2,7 +2,9 @@
 
 Author: **Christian Rolando** (Independent researcher, ORCID: [`0009-0008-6423-5366`](https://orcid.org/0009-0008-6423-5366))
 
-Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry` in the proofs) accompanying the paper of the same title: [10.5281/zenodo.25509047](https://doi.org/10.5281/zenodo.25509047).
+Lean 4 proofs (`leanprover/lean4:v4.37.1`, no Mathlib, no `sorry` in the proofs) accompanying the paper of the same title. The Palomar entry cites version 2 of the paper, [10.5281/zenodo.25525906](https://doi.org/10.5281/zenodo.25525906), as the source for the formalized results. The concept DOI [10.5281/zenodo.25509047](https://doi.org/10.5281/zenodo.25509047) resolves to the latest version.
+
+Palomar registry entry: [PALOMAR-2026-12-23-000103](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000103&version=1), registered at commit [`631870a`](https://github.com/LegatronX/majority-margins-lean/tree/631870a3757245836db21363bd5798d45cb133ae). Its review of the statements is automated and is not peer review.
 
 - `Challenge.lean` contains only the definitions and the statements (its proofs are deliberately left as `sorry`). It is the file to read to know what is claimed.
 - `Solution.lean` contains the complete proofs, including the version of Ramsey's theorem that is used. An outline of the proof is given at the top of the file.
